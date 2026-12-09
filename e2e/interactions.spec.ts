@@ -49,7 +49,7 @@ test("next on the last project wraps to the first", async ({ page }) => {
   await expect(page.locator(".case-spread h3")).toHaveText("KSec Product Landing Page");
   await page.getByRole("button", { name: "Next project" }).click();
 
-  await expect(page.locator(".case-spread h3")).toHaveText("EDU CU");
+  await expect(page.locator(".case-spread h3")).toHaveText("Lucy, a scroll story");
 });
 
 test("Copy shows Copied then resets", async ({ page, context }) => {

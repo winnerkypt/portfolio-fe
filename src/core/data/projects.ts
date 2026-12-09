@@ -2,6 +2,16 @@ import type { Project } from "./types/project";
 
 export const projects: readonly Project[] = [
   {
+    id: "6",
+    tab: "Lucy",
+    name: "Lucy, a scroll story",
+    desc: "A Thai scroll story about NASA's Lucy mission. Scrolling flies one continuous 3D scene from Earth's bright sky out to Jupiter's Trojan asteroids, and the page darkens as the craft gets farther from the Sun. Personal project; facts from NASA.",
+    image: "/images/projects/lucy.png",
+    link: "https://kanyapat-w.vercel.app/lucy",
+    year: 2026,
+    tags: ["Three.js", "WebGL", "Scrollytelling"],
+  },
+  {
     id: "1",
     tab: "EDU CU",
     name: "EDU CU",

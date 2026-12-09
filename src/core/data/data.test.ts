@@ -5,8 +5,8 @@ import { projects } from "./projects";
 import { skillGroups, toolbox } from "./skills";
 
 describe("projects", () => {
-  it("keeps the five projects in their original order", () => {
-    expect(projects.map((p) => p.tab)).toEqual(["EDU CU", "Reborna", "Troika", "Systems", "KSec"]);
+  it("keeps the six projects in order, newest work first", () => {
+    expect(projects.map((p) => p.tab)).toEqual(["Lucy", "EDU CU", "Reborna", "Troika", "Systems", "KSec"]);
   });
 
   it("gives every project the fields the case spread needs", () => {

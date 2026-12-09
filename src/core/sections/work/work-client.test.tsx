@@ -39,7 +39,7 @@ describe("WorkClient", () => {
     render(<WorkClient projects={projects} />);
 
     expect(screen.getByRole("heading", { level: 3, name: projects[0].name })).toBeInTheDocument();
-    expect(tab("EDU CU")).toHaveAttribute("aria-pressed", "true");
+    expect(tab("Lucy")).toHaveAttribute("aria-pressed", "true");
   });
 
   it("buttons no longer carry aria-disabled", () => {
@@ -53,14 +53,14 @@ describe("WorkClient", () => {
 
     fireEvent.click(tab("Troika"));
     expect(tab("Troika")).toHaveAttribute("aria-pressed", "true");
-    expect(tab("EDU CU")).toHaveAttribute("aria-pressed", "false");
+    expect(tab("Lucy")).toHaveAttribute("aria-pressed", "false");
     expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent(projects[0].name);
 
     settle();
     expect(screen.getByRole("heading", { level: 3, name: "Troika Syndicate" })).toBeInTheDocument();
-    expect(screen.getByText("03 / 05")).toBeInTheDocument();
+    expect(screen.getByText("04 / 06")).toBeInTheDocument();
     expect(screen.getByText("troikasyndicate.com")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Visit live site/ })).toHaveAttribute("href", projects[2].link);
+    expect(screen.getByRole("link", { name: /Visit live site/ })).toHaveAttribute("href", projects[3].link);
   });
 
   it("fades the spread out during the swap and back in after", () => {
@@ -93,7 +93,7 @@ describe("WorkClient", () => {
     settle();
     fireEvent.click(screen.getByRole("button", { name: "Next project" }));
     settle();
-    expect(tab("EDU CU")).toHaveAttribute("aria-pressed", "true");
+    expect(tab("Lucy")).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("heading", { level: 3, name: projects[0].name })).toBeInTheDocument();
   });
 
@@ -103,7 +103,7 @@ describe("WorkClient", () => {
     fireEvent.click(screen.getByRole("button", { name: "Previous project" }));
     settle();
     expect(tab("KSec")).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("05 / 05")).toBeInTheDocument();
+    expect(screen.getByText("06 / 06")).toBeInTheDocument();
   });
 
   it("swaps instantly under reduced motion", () => {
@@ -162,7 +162,7 @@ describe("WorkClient", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "probe 0" }));
     expect(screen.getByRole("button", { name: "probe 3" })).toBeInTheDocument();
-    expect(tab("Systems")).toHaveAttribute("aria-pressed", "true");
+    expect(tab("Troika")).toHaveAttribute("aria-pressed", "true");
   });
 
   it("throws when the selection hook is used outside WorkClient", () => {
@@ -179,6 +179,6 @@ describe("WorkClient", () => {
     fireEvent.click(tab("Troika"));
     settle();
 
-    expect(screen.getByRole("status")).toHaveTextContent("Case 03 of 05: Troika Syndicate");
+    expect(screen.getByRole("status")).toHaveTextContent("Case 04 of 06: Troika Syndicate");
   });
 });

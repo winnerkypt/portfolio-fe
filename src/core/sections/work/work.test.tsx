@@ -43,12 +43,12 @@ describe("Work", () => {
     render(<Work />);
 
     expect(screen.getByRole("heading", { level: 3, name: projects[0].name })).toBeInTheDocument();
-    expect(screen.getByText("01 / 05")).toBeInTheDocument();
+    expect(screen.getByText("01 / 06")).toBeInTheDocument();
   });
 });
 
 describe("CaseSpread", () => {
-  const project = projects[2];
+  const project = projects[3];
 
   it("renders screenshot, host label and notes for the given project", () => {
     const { container } = render(<CaseSpread project={project} index={2} total={5} />);
