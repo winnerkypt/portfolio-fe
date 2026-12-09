@@ -37,9 +37,22 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:
 .sun{flex:none;width:9px;height:9px;border-radius:50%;background:#ffc94d;box-shadow:0 0 calc(2px + 10px * var(--light)) calc(1px + 3px * var(--light)) #ffc94d99}
 .bar{width:96px;height:6px;background:#c9cbee2e;-webkit-mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px);mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 7px)}
 .bar i{display:block;height:100%;background:var(--amber);transform-origin:0 50%;transform:scaleX(var(--light))}
-.lang{flex:none;font:500 13px/1 Mitr,sans-serif;color:var(--cream);background:none;border:1px solid #c9cbee55;border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,border-color .2s}
-.lang:hover{background:#ffffff14;border-color:#c9cbeeaa}
-.lang:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.lng{position:relative;flex:none}
+.lng-b{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 11px;font:400 14px/1 Mitr,sans-serif;color:var(--cream);background:#ffffff0a;border:1px solid #c9cbee40;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+.lng-b:hover,.lng-b[aria-expanded=true]{background:#ffffff17;border-color:#c9cbee99}
+.lng-b svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lng-b .chev{width:12px;height:12px;opacity:.7;transition:transform .2s}
+.lng-b[aria-expanded=true] .chev{transform:rotate(180deg)}
+.lng-m{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;margin:0;padding:6px;list-style:none;background:#10132fef;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #c9cbee33;border-radius:14px;box-shadow:0 18px 50px #0009;transform-origin:top right;animation:pop .16s cubic-bezier(.2,.7,.2,1)}
+.lng-m[hidden]{display:none}
+.lng-m li{display:block;padding:0;border:0;opacity:1;transform:none}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.97)}}
+.lng-m button{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;column-gap:16px;width:100%;padding:10px 12px;border:0;border-radius:9px;background:none;color:var(--cream);font:400 15px/1.3 Mitr,sans-serif;text-align:left;cursor:pointer}
+.lng-m button:hover,.lng-m button:focus-visible{background:#ffffff12;outline:none}
+.lng-m small{grid-column:1;font-size:12px;color:var(--dim)}
+.lng-m svg{grid-area:1/2/3/3;width:16px;height:16px;fill:none;stroke:var(--pink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.lng-m [aria-checked=true] svg{visibility:visible}
+.lng-m [aria-checked=true]{font-weight:500}
 :root[lang=en] li.now strong::after{content:"Now"}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--pink);transform-origin:0 50%;transform:scaleX(var(--prog))}
 
@@ -117,7 +130,7 @@ footer p{font-size:14px;font-weight:400;line-height:1.7}footer a{font-weight:500
 
 @media(max-width:1280px){.nav{gap:var(--s3)}.links a{padding:6px 9px}.bar{width:64px}.meter{gap:8px}}
 @media(max-width:1080px){.links{display:none}.meter{margin-left:auto}}
-@media(max-width:799px){.nav{gap:var(--s2)}.lang{padding:7px 11px}}
+@media(max-width:799px){.nav{gap:var(--s2)}.lng-b{padding:0 10px;gap:6px}.lng-b .lng-c{font-size:13px}}
 @media(max-width:899px){.grid{--cols:2!important}}
 @media(max-width:799px){
  :root{--s3:16px;--s4:28px;--s5:40px;--s6:72px;--nav:56px}
@@ -142,7 +155,7 @@ footer p{font-size:14px;font-weight:400;line-height:1.7}footer a{font-weight:500
 <canvas id="stage" aria-hidden="true"></canvas>
 <header class="nav"><a class="brand" href="#top"><b>Lucy</b><span data-en="A NASA mission">ภารกิจของ NASA</span></a>
 <nav class="links" aria-label="Sections"><a href="#c1" data-en="Launch">ออกเดินทาง</a><a href="#craft" data-en="Spacecraft">ตัวยาน</a><a href="#c2" data-en="Destination">จุดหมาย</a><a href="#c4" data-en="Far from the Sun">ไกลจากดวงอาทิตย์</a><a href="#targets" data-en="Targets">เป้าหมาย</a><a href="#path" data-en="Timeline">เส้นทาง</a></nav>
-<div class="meter"><span class="sun"></span><span class="m-l" data-en="Sunlight vs Earth">แสงอาทิตย์ เทียบโลก</span><div class="bar"><i></i></div><b id="pct">100%</b></div><button class="lang" type="button" aria-label="Switch language / เปลี่ยนภาษา">EN</button><i class="prog"></i></header>
+<div class="meter"><span class="sun"></span><span class="m-l" data-en="Sunlight vs Earth">แสงอาทิตย์ เทียบโลก</span><div class="bar"><i></i></div><b id="pct">100%</b></div><div class="lng"><button class="lng-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lng-m" aria-label="ภาษา / Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lng-c">ไทย</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="lng-m" id="lng-m" role="menu" hidden><li role="none"><button type="button" role="menuitemradio" data-l="th" lang="th" aria-checked="true">ไทย<small lang="en">Thai</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li><li role="none"><button type="button" role="menuitemradio" data-l="en" lang="en" aria-checked="false">English<small lang="th">อังกฤษ</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></li></ul></div><i class="prog"></i></header>
 <div aria-hidden="true"><div class="tag" id="t-sun"><span data-en="Sun">ดวงอาทิตย์</span></div><div class="tag" id="t-jup"><span data-en="Jupiter">ดาวพฤหัสบดี</span></div><div class="tag" id="t-l4"><span data-en="L4 leading group<br>Lucy is closing in">L4 กลุ่มนำหน้า<br>ลูซีกำลังเข้าใกล้</span></div><div class="tag" id="t-l5"><span data-en="L5 trailing group">L5 กลุ่มตามหลัง</span></div><div class="tag ln" id="t-rock"><i></i><span data-en="<b>Eurybates</b><br>Aug 11, 2027"><b>ยูริเบตีส</b><br>11 ส.ค. 2027</span></div></div>
 <main id="top">
 <section data-ch class="hero"><div class="pin"><div class="title"><span class="eb rv" data-en="<b>NASA</b>Trojan asteroid mission"><b>NASA</b>ภารกิจสำรวจ<nobr>ดาวเคราะห์น้อยโทรจัน</nobr></span><h1 class="rv">Lucy</h1><p class="sub rv" data-en="The Lucy spacecraft · launched October 16, 2021">ยานสำรวจลูซี · ปล่อยจากโลก 16 ตุลาคม 2021</p></div><p class="lead rv" data-en="The first spacecraft to enter the Trojan asteroids. Scroll to follow its journey.<span class='cap'>Illustration: Lucy swings past Earth, using its gravity to gain speed</span>">ยานลำแรกที่เข้าไปในเขต<nobr>ดาวเคราะห์น้อยโทรจัน</nobr> เลื่อนลงเพื่อติดตามเส้นทางของยาน<span class="cap">ภาพจำลอง: ลูซีบินเฉียดโลก เพื่อใช้แรงโน้มถ่วงเร่งความเร็ว</span></p></div></section>
@@ -190,12 +203,17 @@ footer p{font-size:14px;font-weight:400;line-height:1.7}footer a{font-weight:500
 </main>
 <footer><div class="f-top"><div><div class="f-name">Lucy</div><p data-en="A scroll story about Lucy, the first spacecraft to visit the Trojan asteroids.">เรื่องเล่าแบบเลื่อนดูของยานลูซี ยานลำแรกที่ไปเยือน<nobr>ดาวเคราะห์น้อยโทรจัน</nobr></p></div><a class="f-back" href="/" data-en="← More work">← ดูผลงานอื่น</a></div><div class="f-cols"><div><h3 data-en="Sources">ข้อมูลจาก</h3><p><a href="https://science.nasa.gov/mission/lucy/">NASA Science, Lucy mission</a><br><a href="https://science.nasa.gov/blogs/lucy/2026/10/28/nasas-lucy-reaches-trojan-asteroid-region-5-years-after-launch/" data-en="NASA Lucy blog, October 28, 2026">NASA Lucy blog, 28 ตุลาคม 2026</a></p></div><div><h3 data-en="About the visuals">เกี่ยวกับภาพ</h3><p data-en="Every scene is an illustration. Sizes and distances are not to scale, and the asteroid shapes are imagined.">ทุกฉากเป็นภาพจำลอง ขนาดและระยะไม่ตรงสัดส่วนจริง รูปร่าง<nobr>ดาวเคราะห์น้อย</nobr>เป็นจินตนาการ</p></div><div><h3 data-en="The numbers">ตัวเลข</h3><p data-en="The 4% figure comes from 5 times Earth’s distance from the Sun (light falls with the square of distance).">ค่าแสง 4% คำนวณจากระยะ <nobr>5 เท่าของโลก</nobr> (แสงลดลงตามกำลังสองของระยะ)</p></div></div><p class="f-end" data-en="A personal project, not made or endorsed by NASA.">ผลงานส่วนตัว ไม่ได้จัดทำหรือรับรองโดยนาซา</p></footer>
 <script>{
-const R=document.documentElement,E=[...document.querySelectorAll('[data-en]')],B=document.querySelector('.lang'),TT={th:'ลูซี สู่ดาวโทรจัน',en:'Lucy: to the Trojan asteroids'}
+const R=document.documentElement,E=[...document.querySelectorAll('[data-en]')],B=document.querySelector('.lng-b'),M=document.getElementById('lng-m'),I=[...M.querySelectorAll('button')],NM={th:'ไทย',en:'English'},TT={th:'ลูซี สู่ดาวโทรจัน',en:'Lucy: to the Trojan asteroids'}
 E.forEach(e=>e.dataset.th=e.innerHTML)
-const set=l=>{R.lang=l;E.forEach(e=>e.innerHTML=e.dataset[l]);B.textContent=l==='en'?'ไทย':'EN';document.title=TT[l];try{localStorage.setItem('lucy-lang',l)}catch(e){}}
+const set=l=>{R.lang=l;E.forEach(e=>e.innerHTML=e.dataset[l]);B.querySelector('.lng-c').textContent=NM[l];I.forEach(b=>b.setAttribute('aria-checked',b.dataset.l===l));document.title=TT[l];try{localStorage.setItem('lucy-lang',l)}catch(e){}}
 let q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('lucy-lang')}catch(e){}
 set(q==='en'||q==='th'?q:s||(/^th/i.test(navigator.language)?'th':'en'))
-B.addEventListener('click',()=>{set(R.lang==='en'?'th':'en');const u=new URL(location);u.searchParams.set('lang',R.lang);history.replaceState(null,'',u)})
+const open=f=>{M.hidden=!f;B.setAttribute('aria-expanded',f);if(f)(I.find(b=>b.getAttribute('aria-checked')==='true')||I[0]).focus()}
+B.addEventListener('click',()=>open(M.hidden))
+B.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open(true)}})
+I.forEach((b,i)=>{b.addEventListener('click',()=>{set(b.dataset.l);const u=new URL(location);u.searchParams.set('lang',b.dataset.l);history.replaceState(null,'',u);open(false);B.focus()});b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();I[(i+(e.key==='ArrowDown'?1:I.length-1))%I.length].focus()}})})
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden){open(false);B.focus()}})
+addEventListener('pointerdown',e=>{if(!M.hidden&&!e.target.closest('.lng'))open(false)})
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{rootMargin:'0px 0px -15% 0px'});document.querySelectorAll('.sheet').forEach(s=>io.observe(s))
 const vis=new Set(),io2=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));R.classList.toggle('insheet',vis.size>0)},{rootMargin:'-20% 0px -20% 0px'});document.querySelectorAll('.sheet').forEach(s=>io2.observe(s))
 const L=[...document.querySelectorAll('.links a')],T=L.map(a=>document.querySelector(a.getAttribute('href')))
