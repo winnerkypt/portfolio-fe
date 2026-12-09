@@ -80,7 +80,7 @@ describe("DrawerStage", () => {
     await mountScene();
 
     expect(mocks.loadImage).toHaveBeenCalledTimes(projects.length);
-    expect(mocks.loadImage.mock.calls[0][0]).toContain("/_next/image?url=%2Fimages%2Fprojects%2Flucy.png&w=1200");
+    expect(mocks.loadImage.mock.calls[0][0]).toContain("/_next/image?url=%2Fimages%2Fprojects%2Flucy-v2.png&w=1200");
     const sceneOptions = mocks.createDrawerScene.mock.calls[0][1];
     expect(sceneOptions.initialIndex).toBe(3);
     expect(sceneOptions.projects).toBe(projects);
