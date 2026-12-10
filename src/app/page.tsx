@@ -20,9 +20,9 @@ export default function Home() {
       <main id="top">
         <Hero />
         <Ribbon />
+        <Work />
         <About />
         <Skills />
-        <Work />
         <Contact />
       </main>
     </>

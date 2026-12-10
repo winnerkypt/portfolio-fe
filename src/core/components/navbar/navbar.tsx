@@ -6,9 +6,9 @@ import { profile } from "@/core/data/profile";
 import { useScrollSpy } from "@/core/hooks/useScrollSpy";
 
 const links = [
+  { id: "projects", label: "Work" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Work" },
 ] as const;
 
 const spyIds = [...links.map((link) => link.id), "contact"];
