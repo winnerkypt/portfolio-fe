@@ -13,14 +13,14 @@ describe("Navbar", () => {
     expect(screen.getByRole("link", { name: "Work" })).toHaveAttribute("href", "#projects");
   });
 
-  it("lists sections in page order: Work, About, Skills", () => {
+  it("lists sections in page order: Work, Skills, About", () => {
     render(<Navbar />);
 
     const nav = screen.getByRole("navigation", { name: /primary/i });
     const labels = Array.from(nav.querySelectorAll("a"))
       .map((a) => a.textContent?.trim())
       .filter((label) => ["Work", "About", "Skills"].includes(label ?? ""));
-    expect(labels).toEqual(["Work", "About", "Skills"]);
+    expect(labels).toEqual(["Work", "Skills", "About"]);
   });
 
   it("has a logo and a contact call to action", () => {

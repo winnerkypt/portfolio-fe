@@ -7,8 +7,8 @@ import { useScrollSpy } from "@/core/hooks/useScrollSpy";
 
 const links = [
   { id: "projects", label: "Work" },
-  { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "about", label: "About" },
 ] as const;
 
 const spyIds = [...links.map((link) => link.id), "contact"];
